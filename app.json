@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "my-radio-app",
-    "slug": "my-radio-app",
+    "name": "Radio AF",
+    "slug": "Radio AF",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -13,7 +13,11 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+      "UIBackgroundModes": ["audio"]
+      }
+  }
     },
     "android": {
       "adaptiveIcon": {
@@ -26,5 +30,5 @@
     "web": {
       "favicon": "./assets/favicon.png"
     }
-  }
 }
+
