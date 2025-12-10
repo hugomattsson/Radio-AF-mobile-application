@@ -75,7 +75,7 @@ const scheduleNotification = async () => {
         // Android
         trigger = {
           repeats: true,
-          seconds: 60 * 60 * 24 * 7, // var 7:e dag
+          seconds: 60 * 60 * 24 * 7,
         };
       }
     }

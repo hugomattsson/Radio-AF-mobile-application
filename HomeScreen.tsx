@@ -1,4 +1,3 @@
-// HomeScreen.tsx
 import React, { useEffect, useRef, useState } from "react";
 import { PanResponder, Dimensions, Animated, View, TouchableOpacity, Text, Image, StyleSheet, Easing, Button } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -189,7 +188,7 @@ useEffect(() => {
         style={{
             position: "absolute",
             bottom: 50,
-            opacity: buttonFade, // samma fade som radiologgan
+            opacity: buttonFade, 
         }}
         >
         
@@ -207,7 +206,7 @@ useEffect(() => {
           >
             <View
               style={{
-                backgroundColor: "rgba(200, 200, 200, 0.8)", // grå box med opacity
+                backgroundColor: "rgba(200, 200, 200, 0.8)", 
                 borderRadius: 10,
                 paddingVertical: 12,
                 paddingHorizontal: 20,
@@ -235,7 +234,7 @@ useEffect(() => {
                   fontSize: 18,
                   marginTop: 6,
                   textAlign: "center",
-                  fontStyle: "italic", // kursivt
+                  fontStyle: "italic", 
                   lineHeight: 20,
                   flexShrink: 1,
                   width: SCREEN_WIDTH * 0.8,
