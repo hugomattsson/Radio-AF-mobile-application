@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { PanResponder, Dimensions, Animated, View, TouchableOpacity, Text, Image, StyleSheet, Easing, Button } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Audio } from "expo-av";
+import { useAudioPlayer, setAudioModeAsync } from "expo-audio";
 import { useNavigation } from "@react-navigation/native";
 import { ParticleBackground } from "./ParticleBackground";
 
@@ -22,7 +22,9 @@ export default function HomeScreen() {
 
   const topLogoOpacity = useRef(new Animated.Value(0)).current;
   const dragRotation = useRef(new Animated.Value(0)).current;
-  const soundRef = useRef<Audio.Sound | null>(null);
+  const player = useAudioPlayer(
+    "https://stream.rcs.revma.com/e3tha8v4dkhvv"
+  );
   const lastRotation = useRef(0);
 
   const [nowPlaying, setNowPlaying] = useState<{title: string; artist: string} | null>(null);
@@ -81,48 +83,21 @@ export default function HomeScreen() {
 
   const spin = rotation.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "720deg"] });
 
-useEffect(() => {
-  const loadSound = async () => {
-    const { sound } = await Audio.Sound.createAsync(
-      { uri: "https://stream.rcs.revma.com/e3tha8v4dkhvv" },
-      { shouldPlay: false, isLooping: true}
-    );
-    soundRef.current = sound;
-  };
-
-  loadSound();
-
-  return () => {
-    // Lägg promise i IIFE
-    if (soundRef.current) {
-      (async () => {
-        await soundRef.current!.unloadAsync();
-      })();
-    }
-  };
-}, []);
-
 
   useEffect(() => {
-    async function enableAudio() {
-      await Audio.setAudioModeAsync({
-        staysActiveInBackground: true,
-        playsInSilentModeIOS: true,
-        shouldDuckAndroid: false,
-        playThroughEarpieceAndroid: false,
-        allowsRecordingIOS: false,
-      });
-    }
-    enableAudio();
+    setAudioModeAsync({
+      playsInSilentMode: true,
+      shouldPlayInBackground: true,
+      interruptionMode: "doNotMix",
+    });
   }, []);
 
-  const togglePlay = async () => {
-    if (!soundRef.current) return;
+  const togglePlay = () => {
     if (!isPlaying) {
-      await soundRef.current.playAsync();
+      player.play();
       setIsPlaying(true);
     } else {
-      await soundRef.current.pauseAsync();
+      player.pause();
       setIsPlaying(false);
     }
   };
